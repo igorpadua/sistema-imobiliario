@@ -23,3 +23,4 @@ paths:
   - Mockito só para bordas externas, com `@MockitoBean`.
 - **ArchUnit:** agregados e value objects (classes na raiz de cada área, exceto as interfaces de repositório) não dependem de `org.springframework..`; uma fatia não depende de outra fatia.
 - **Containers compartilhados:** declarados uma vez, como `static`, com `@ServiceConnection`.
+- **Cobertura:** JaCoCo, com relatório em HTML e XML a cada `test` e um piso de 80% de branches no módulo, que faz o build falhar. Ficam fora da conta as classes sem regra (`*Application` e as geradas, como as do Avro). O piso só serve para pegar teste esquecido. Ele não é meta: no TDD a cobertura alta é consequência, e não se escreve teste de getter ou de configuração para subir o número (#44).
