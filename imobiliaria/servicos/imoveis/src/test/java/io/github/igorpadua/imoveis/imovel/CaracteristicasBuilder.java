@@ -40,13 +40,6 @@ class CaracteristicasBuilder {
     }
 
     Caracteristicas build() {
-        return new Caracteristicas(
-                quartos,
-                suites,
-                banheiros,
-                vagas,
-                areaUtil
-        );
+        return new Caracteristicas(quartos, suites, banheiros, vagas, areaUtil);
     }
-
 }

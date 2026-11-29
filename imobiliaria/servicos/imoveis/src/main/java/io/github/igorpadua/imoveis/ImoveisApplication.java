@@ -9,5 +9,4 @@ public class ImoveisApplication {
     public static void main(String[] args) {
         SpringApplication.run(ImoveisApplication.class, args);
     }
-
 }

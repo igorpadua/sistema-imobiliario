@@ -1,18 +1,17 @@
 package io.github.igorpadua.imoveis.imovel;
 
+import static io.github.igorpadua.imoveis.imovel.ImovelBuilder.umImovel;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+import java.math.BigDecimal;
+import java.util.List;
+import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.NullAndEmptySource;
 import org.junit.jupiter.params.provider.ValueSource;
-
-import java.math.BigDecimal;
-import java.util.List;
-import java.util.UUID;
-
-import static io.github.igorpadua.imoveis.imovel.ImovelBuilder.umImovel;
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class ImovelTest {
 
@@ -61,46 +60,49 @@ class ImovelTest {
 
     @Test
     void imovelNovoSalvaEndereco() {
-        Endereco endereco = EnderecoBuilder.umEndereco().comCidade("Goiânia").comComplemento("Rua nova").build();
+        Endereco endereco = EnderecoBuilder.umEndereco()
+                .comCidade("Goiânia")
+                .comComplemento("Rua nova")
+                .build();
         assertThat(umImovel().comEndereco(endereco).build().endereco()).isEqualTo(endereco);
     }
 
     @Test
     void imovelNovoSalvaCaracteristicas() {
-        Caracteristicas caracteristica = CaracteristicasBuilder.umaCaracteristica().comQuartos(3).comSuites(1).build();
-        assertThat(umImovel().comCaracteristicas(caracteristica).build().caracteristicas()).isEqualTo(caracteristica);
+        Caracteristicas caracteristica = CaracteristicasBuilder.umaCaracteristica()
+                .comQuartos(3)
+                .comSuites(1)
+                .build();
+        assertThat(umImovel().comCaracteristicas(caracteristica).build().caracteristicas())
+                .isEqualTo(caracteristica);
     }
 
     @ParameterizedTest(name = "Recusa código \"{0}\"")
     @NullAndEmptySource
     @ValueSource(strings = {" ", "  ", "\t"})
     void recusaCodigo(String codigo) {
-        assertThatThrownBy(() -> umImovel().comCodigo(codigo).build())
-            .isInstanceOf(RegraDeDominioException.class);
+        assertThatThrownBy(() -> umImovel().comCodigo(codigo).build()).isInstanceOf(RegraDeDominioException.class);
     }
 
     @Test
     void recusaTipoNulo() {
-        assertThatThrownBy(() -> umImovel().comTipo(null).build())
-            .isInstanceOf(RegraDeDominioException.class);
+        assertThatThrownBy(() -> umImovel().comTipo(null).build()).isInstanceOf(RegraDeDominioException.class);
     }
 
     @Test
     void recusaUsoNulo() {
-        assertThatThrownBy(() -> umImovel().comUso(null).build())
-            .isInstanceOf(RegraDeDominioException.class);
+        assertThatThrownBy(() -> umImovel().comUso(null).build()).isInstanceOf(RegraDeDominioException.class);
     }
 
     @Test
     void recusaEnderecoNulo() {
-        assertThatThrownBy(() -> umImovel().comEndereco(null).build())
-            .isInstanceOf(RegraDeDominioException.class);
+        assertThatThrownBy(() -> umImovel().comEndereco(null).build()).isInstanceOf(RegraDeDominioException.class);
     }
 
     @Test
     void recusaCaracteristicasNulas() {
         assertThatThrownBy(() -> umImovel().comCaracteristicas(null).build())
-            .isInstanceOf(RegraDeDominioException.class);
+                .isInstanceOf(RegraDeDominioException.class);
     }
 
     @Test
@@ -130,13 +132,15 @@ class ImovelTest {
     @NullAndEmptySource
     @ValueSource(strings = {" ", "  ", "\t"})
     void transformaInscricaoIptuVaziaEmNula(String inscricaoIptu) {
-        assertThat(umImovel().comInscricaoIptu(inscricaoIptu).build().inscricaoIptu()).isNull();
+        assertThat(umImovel().comInscricaoIptu(inscricaoIptu).build().inscricaoIptu())
+                .isNull();
     }
 
     @ParameterizedTest(name = "Inscrição de IPTU \"{0}\" é guardada como \"{1}\"")
     @CsvSource({"' teste ', teste", "' teste 3', teste 3", "'outro ', outro"})
     void removeEspacosPontasInscricaoIptu(String inscricaoIptu, String inscricaoIptuEsperada) {
-        assertThat(umImovel().comInscricaoIptu(inscricaoIptu).build().inscricaoIptu()).isEqualTo(inscricaoIptuEsperada);
+        assertThat(umImovel().comInscricaoIptu(inscricaoIptu).build().inscricaoIptu())
+                .isEqualTo(inscricaoIptuEsperada);
     }
 
     @Test
@@ -156,17 +160,21 @@ class ImovelTest {
     void numImovelSemProprietariosGravaAListaInformada() {
         Imovel imovel = umImovel().build();
         assertThat(imovel.proprietarios()).isNull();
-        Proprietarios proprietarios = new Proprietarios(List.of(new Proprietario(UUID.randomUUID(), new BigDecimal("100"))));
+        Proprietarios proprietarios =
+                new Proprietarios(List.of(new Proprietario(UUID.randomUUID(), new BigDecimal("100"))));
         imovel.definirProprietarios(proprietarios);
         assertThat(imovel.proprietarios().proprietarios()).containsExactlyElementsOf(proprietarios.proprietarios());
     }
 
     @Test
     void numImovelComProprietariosTrocaAListaInteiraDeProprietarios() {
-        Proprietarios proprietarios = new Proprietarios(List.of(new Proprietario(UUID.randomUUID(), new BigDecimal("100"))));
+        Proprietarios proprietarios =
+                new Proprietarios(List.of(new Proprietario(UUID.randomUUID(), new BigDecimal("100"))));
         Imovel imovel = umImovel().comProprietarios(proprietarios).build();
         assertThat(imovel.proprietarios().proprietarios()).containsExactlyElementsOf(proprietarios.proprietarios());
-        proprietarios = new Proprietarios(List.of(new Proprietario(UUID.randomUUID(), new BigDecimal("50")), new Proprietario(UUID.randomUUID(), new BigDecimal("50"))));
+        proprietarios = new Proprietarios(List.of(
+                new Proprietario(UUID.randomUUID(), new BigDecimal("50")),
+                new Proprietario(UUID.randomUUID(), new BigDecimal("50"))));
         imovel.definirProprietarios(proprietarios);
         assertThat(imovel.proprietarios().proprietarios()).containsExactlyElementsOf(proprietarios.proprietarios());
     }
@@ -174,8 +182,7 @@ class ImovelTest {
     @Test
     void numImovelComProprietariosRecusaListaNula() {
         Imovel imovel = umImovel().comUmProprietario().build();
-        assertThatThrownBy(() -> imovel.definirProprietarios(null))
-                .isInstanceOf(RegraDeDominioException.class);
+        assertThatThrownBy(() -> imovel.definirProprietarios(null)).isInstanceOf(RegraDeDominioException.class);
     }
 
     @ParameterizedTest(name = "Código \"{0}\" é guardado como \"{1}\"")
@@ -194,8 +201,7 @@ class ImovelTest {
     @Test
     void recusaAtivarRascunhoSemProprietarios() {
         Imovel imovel = umImovel().build();
-        assertThatThrownBy(imovel::ativar)
-                .isInstanceOf(RegraDeDominioException.class);
+        assertThatThrownBy(imovel::ativar).isInstanceOf(RegraDeDominioException.class);
         assertThat(imovel.situacao()).isEqualTo(Situacao.RASCUNHO);
     }
 
@@ -203,8 +209,7 @@ class ImovelTest {
     void recusaAtivarImovelJaAtivo() {
         Imovel imovel = umImovel().comUmProprietario().build();
         imovel.ativar();
-        assertThatThrownBy(imovel::ativar)
-                .isInstanceOf(RegraDeDominioException.class);
+        assertThatThrownBy(imovel::ativar).isInstanceOf(RegraDeDominioException.class);
         assertThat(imovel.situacao()).isEqualTo(Situacao.ATIVO);
     }
 
@@ -219,8 +224,7 @@ class ImovelTest {
     void recusaInativarUmImovelJaInativo() {
         Imovel imovel = umImovel().build();
         imovel.inativar();
-        assertThatThrownBy(imovel::inativar)
-                .isInstanceOf(RegraDeDominioException.class);
+        assertThatThrownBy(imovel::inativar).isInstanceOf(RegraDeDominioException.class);
         assertThat(imovel.situacao()).isEqualTo(Situacao.INATIVO);
     }
 
@@ -236,8 +240,7 @@ class ImovelTest {
     void recusaReativarUmInativoSemProprietarios() {
         Imovel imovel = umImovel().build();
         imovel.inativar();
-        assertThatThrownBy(imovel::ativar)
-                .isInstanceOf(RegraDeDominioException.class);
+        assertThatThrownBy(imovel::ativar).isInstanceOf(RegraDeDominioException.class);
         assertThat(imovel.situacao()).isEqualTo(Situacao.INATIVO);
     }
 
@@ -248,5 +251,4 @@ class ImovelTest {
         imovel.inativar();
         assertThat(imovel.situacao()).isEqualTo(Situacao.INATIVO);
     }
-
 }

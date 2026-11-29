@@ -1,7 +1,7 @@
 package io.github.igorpadua.imoveis.imovel;
 
 final class Textos {
-    private Textos() { }
+    private Textos() {}
 
     static String obrigatorio(String valor, String campo) {
         if (valor == null || valor.isBlank()) {
@@ -17,5 +17,4 @@ final class Textos {
 
         return valor.strip();
     }
-
 }

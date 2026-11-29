@@ -2,7 +2,6 @@ package io.github.igorpadua.imoveis.imovel;
 
 import com.fasterxml.uuid.Generators;
 import com.fasterxml.uuid.impl.TimeBasedEpochGenerator;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -24,8 +23,14 @@ public class Imovel {
     private Ocupacao ocupacao;
     private final List<Object> eventos = new ArrayList<>();
 
-    private Imovel(String codigo, TipoImovel tipo, UsoImovel uso, Endereco endereco, Caracteristicas caracteristicas,
-                   String matricula, String inscricaoIptu) {
+    private Imovel(
+            String codigo,
+            TipoImovel tipo,
+            UsoImovel uso,
+            Endereco endereco,
+            Caracteristicas caracteristicas,
+            String matricula,
+            String inscricaoIptu) {
         campoObrigatorio(tipo, "tipo");
         campoObrigatorio(uso, "uso");
         campoObrigatorio(endereco, "endereço");
@@ -41,11 +46,16 @@ public class Imovel {
         this.caracteristicas = caracteristicas;
         this.matricula = Textos.opcional(matricula);
         this.inscricaoIptu = Textos.opcional(inscricaoIptu);
-
     }
 
-    public static Imovel cadastrar(String codigo, TipoImovel tipo, UsoImovel uso, Endereco endereco, Caracteristicas caracteristicas,
-                                   String matricula, String inscricaoIptu) {
+    public static Imovel cadastrar(
+            String codigo,
+            TipoImovel tipo,
+            UsoImovel uso,
+            Endereco endereco,
+            Caracteristicas caracteristicas,
+            String matricula,
+            String inscricaoIptu) {
         Imovel imovel = new Imovel(codigo, tipo, uso, endereco, caracteristicas, matricula, inscricaoIptu);
         imovel.eventos.add(new ImovelCadastrado(imovel.id));
         return imovel;
@@ -126,5 +136,4 @@ public class Imovel {
     public List<Object> eventos() {
         return List.copyOf(eventos);
     }
-
 }
