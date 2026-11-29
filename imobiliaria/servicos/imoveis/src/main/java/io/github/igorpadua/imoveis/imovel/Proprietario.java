@@ -17,17 +17,16 @@ public record Proprietario(UUID pessoaId, BigDecimal percentual) {
         }
 
         if (percentual.signum() != 1) {
-            throw new RegraDeDominioException("Percentual deve ser maior que zero (informado: "
-                    + percentual.toPlainString() + ").");
+            throw new RegraDeDominioException(
+                    "Percentual deve ser maior que zero (informado: " + percentual.toPlainString() + ").");
         }
 
         if (percentual.stripTrailingZeros().scale() > 4) {
-            throw new RegraDeDominioException("Percentual deve ter no máximo 4 casas decimais significativas (informado: "
-                    + percentual.toPlainString() + ").");
+            throw new RegraDeDominioException(
+                    "Percentual deve ter no máximo 4 casas decimais significativas (informado: "
+                            + percentual.toPlainString() + ").");
         }
 
         percentual = percentual.setScale(4, RoundingMode.UNNECESSARY);
-
     }
-
 }

@@ -1,41 +1,36 @@
 package io.github.igorpadua.imoveis.imovel;
 
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.CsvSource;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.math.BigDecimal;
 import java.util.UUID;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 class ProprietarioTest {
 
     @Test
     void recusaPessoaIdNulo() {
-        assertThatThrownBy(() -> proprietario(null, "100"))
-                .isInstanceOf(RegraDeDominioException.class);
+        assertThatThrownBy(() -> proprietario(null, "100")).isInstanceOf(RegraDeDominioException.class);
     }
 
     @Test
     void recusaPercentualNulo() {
-        assertThatThrownBy(() -> proprietarioComPercentual(null))
-                .isInstanceOf(RegraDeDominioException.class);
+        assertThatThrownBy(() -> proprietarioComPercentual(null)).isInstanceOf(RegraDeDominioException.class);
     }
 
     @ParameterizedTest(name = "Percentual {0} (zero) é recusado")
     @CsvSource({"0", "0.0000", "0.00"})
     void recusaPercentualZero(String percentual) {
-        assertThatThrownBy(() -> proprietarioComPercentual(percentual))
-                .isInstanceOf(RegraDeDominioException.class);
+        assertThatThrownBy(() -> proprietarioComPercentual(percentual)).isInstanceOf(RegraDeDominioException.class);
     }
 
     @ParameterizedTest(name = "Percentual {0} (negativo) é recusado")
     @CsvSource({"-50", "-0.0001"})
     void recusaPercentualNegativo(String percentual) {
-        assertThatThrownBy(() -> proprietarioComPercentual(percentual))
-                .isInstanceOf(RegraDeDominioException.class);
+        assertThatThrownBy(() -> proprietarioComPercentual(percentual)).isInstanceOf(RegraDeDominioException.class);
     }
 
     @ParameterizedTest(name = "Percentual {0} é aceito e guardado como {1}")
@@ -47,8 +42,7 @@ class ProprietarioTest {
     @ParameterizedTest(name = "Percentual {0} com mais de quatro casas significativas é recusado")
     @CsvSource({"33.33331", "0.00001"})
     void recusaPercentualComMaisDeQuatroCasas(String percentual) {
-        assertThatThrownBy(() -> proprietarioComPercentual(percentual))
-                .isInstanceOf(RegraDeDominioException.class);
+        assertThatThrownBy(() -> proprietarioComPercentual(percentual)).isInstanceOf(RegraDeDominioException.class);
     }
 
     @ParameterizedTest(name = "Percentual {0} tem os zeros à direita ignorados e é guardado como {1}")
@@ -68,5 +62,4 @@ class ProprietarioTest {
     private static BigDecimal paraBigDecimal(String valor) {
         return valor == null ? null : new BigDecimal(valor);
     }
-
 }

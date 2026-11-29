@@ -66,17 +66,6 @@ class EnderecoBuilder {
     }
 
     Endereco build() {
-        return new Endereco(
-                logradouro,
-                numero,
-                complemento,
-                bairro,
-                cidade,
-                uf,
-                cep,
-                latitude,
-                longitude
-        );
+        return new Endereco(logradouro, numero, complemento, bairro, cidade, uf, cep, latitude, longitude);
     }
-
 }

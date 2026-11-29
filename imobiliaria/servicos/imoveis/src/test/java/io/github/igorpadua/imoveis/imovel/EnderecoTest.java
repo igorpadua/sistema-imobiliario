@@ -1,15 +1,15 @@
 package io.github.igorpadua.imoveis.imovel;
 
+import static io.github.igorpadua.imoveis.imovel.EnderecoBuilder.umEndereco;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.EmptySource;
 import org.junit.jupiter.params.provider.NullAndEmptySource;
 import org.junit.jupiter.params.provider.ValueSource;
-
-import static io.github.igorpadua.imoveis.imovel.EnderecoBuilder.umEndereco;
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class EnderecoTest {
 
@@ -36,7 +36,8 @@ class EnderecoTest {
     @ParameterizedTest(name = "longitude {0} é aceita")
     @CsvSource({"-180", "180", "0"})
     void aceitaLongitudeDentroDaFaixa(double longitude) {
-        assertThat(umEndereco().comCoordenadas(0d, longitude).build().longitude()).isEqualTo(longitude);
+        assertThat(umEndereco().comCoordenadas(0d, longitude).build().longitude())
+                .isEqualTo(longitude);
     }
 
     @ParameterizedTest(name = "longitude {0} é recusada")
@@ -84,24 +85,21 @@ class EnderecoTest {
     @NullAndEmptySource
     @ValueSource(strings = {" ", "  ", "\t"})
     void recusaBairroSemValor(String bairro) {
-        assertThatThrownBy(() -> umEndereco().comBairro(bairro).build())
-                .isInstanceOf(RegraDeDominioException.class);
+        assertThatThrownBy(() -> umEndereco().comBairro(bairro).build()).isInstanceOf(RegraDeDominioException.class);
     }
 
     @ParameterizedTest(name = "cidade \"{0}\" é recusada")
     @NullAndEmptySource
     @ValueSource(strings = {" ", "  ", "\t"})
     void recusaCidadeSemValor(String cidade) {
-        assertThatThrownBy(() -> umEndereco().comCidade(cidade).build())
-                .isInstanceOf(RegraDeDominioException.class);
+        assertThatThrownBy(() -> umEndereco().comCidade(cidade).build()).isInstanceOf(RegraDeDominioException.class);
     }
 
     @ParameterizedTest(name = "número \"{0}\" é recusado")
     @NullAndEmptySource
     @ValueSource(strings = {" ", "  ", "\t"})
     void recusaNumeroSemValor(String numero) {
-        assertThatThrownBy(() -> umEndereco().comNumero(numero).build())
-                .isInstanceOf(RegraDeDominioException.class);
+        assertThatThrownBy(() -> umEndereco().comNumero(numero).build()).isInstanceOf(RegraDeDominioException.class);
     }
 
     @Test
@@ -113,7 +111,8 @@ class EnderecoTest {
     @EmptySource
     @ValueSource(strings = {" ", "  ", "\t"})
     void transformaComplementoVazioEmNull(String complemento) {
-        assertThat(umEndereco().comComplemento(complemento).build().complemento()).isNull();
+        assertThat(umEndereco().comComplemento(complemento).build().complemento())
+                .isNull();
     }
 
     @Test
@@ -136,7 +135,8 @@ class EnderecoTest {
     @ParameterizedTest(name = "complemento \"{0}\" é guardado como \"{1}\"")
     @CsvSource({"' Ao lado ', Ao lado", "' Ao lado', Ao lado", "'Ao lado ', Ao lado"})
     void removeEspacosPontasComplemento(String complemento, String complementoEsperado) {
-        assertThat(umEndereco().comComplemento(complemento).build().complemento()).isEqualTo(complementoEsperado);
+        assertThat(umEndereco().comComplemento(complemento).build().complemento())
+                .isEqualTo(complementoEsperado);
     }
 
     @ParameterizedTest(name = "bairro \"{0}\" é guardado como \"{1}\"")
@@ -153,8 +153,7 @@ class EnderecoTest {
 
     @Test
     void recusaUfNula() {
-        assertThatThrownBy(() -> umEndereco().semUf().build())
-                .isInstanceOf(RegraDeDominioException.class);
+        assertThatThrownBy(() -> umEndereco().semUf().build()).isInstanceOf(RegraDeDominioException.class);
     }
 
     @ParameterizedTest(name = "CEP {0} é aceito")
@@ -178,28 +177,24 @@ class EnderecoTest {
     @ParameterizedTest(name = "CEP \"{0}\" é recusado")
     @NullAndEmptySource
     void recusaCepNullVazio(String cep) {
-        assertThatThrownBy(() -> umEndereco().comCep(cep).build())
-                .isInstanceOf(RegraDeDominioException.class);
+        assertThatThrownBy(() -> umEndereco().comCep(cep).build()).isInstanceOf(RegraDeDominioException.class);
     }
 
     @ParameterizedTest(name = "CEP {0} sem 8 dígitos é recusado")
     @CsvSource({"6070121", "413016603", "416105"})
     void recusaCepDiferenteOitoDigitos(String cep) {
-        assertThatThrownBy(() -> umEndereco().comCep(cep).build())
-                .isInstanceOf(RegraDeDominioException.class);
+        assertThatThrownBy(() -> umEndereco().comCep(cep).build()).isInstanceOf(RegraDeDominioException.class);
     }
 
     @ParameterizedTest(name = "CEP {0} com letras é recusado")
     @CsvSource({"6420701a", "4130160c", "4161102d"})
     void recusaCepComLetras(String cep) {
-        assertThatThrownBy(() -> umEndereco().comCep(cep).build())
-                .isInstanceOf(RegraDeDominioException.class);
+        assertThatThrownBy(() -> umEndereco().comCep(cep).build()).isInstanceOf(RegraDeDominioException.class);
     }
 
     @ParameterizedTest(name = "CEP {0} com hífen fora da posição é recusado")
     @CsvSource({"58417607-", "58417607--", "584176-07"})
     void recusaCepHifenForaLugar(String cep) {
-        assertThatThrownBy(() -> umEndereco().comCep(cep).build())
-                .isInstanceOf(RegraDeDominioException.class);
+        assertThatThrownBy(() -> umEndereco().comCep(cep).build()).isInstanceOf(RegraDeDominioException.class);
     }
 }

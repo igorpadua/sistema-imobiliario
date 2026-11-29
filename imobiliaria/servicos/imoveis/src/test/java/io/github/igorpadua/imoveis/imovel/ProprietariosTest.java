@@ -1,9 +1,8 @@
 package io.github.igorpadua.imoveis.imovel;
 
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.Arguments;
-import org.junit.jupiter.params.provider.MethodSource;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.junit.jupiter.params.provider.Arguments.arguments;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -11,10 +10,10 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Stream;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.junit.jupiter.params.provider.Arguments.arguments;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 class ProprietariosTest {
 
@@ -29,19 +28,14 @@ class ProprietariosTest {
 
     @Test
     void recusaListaNula() {
-        assertThatThrownBy(() -> new Proprietarios(null))
-                .isInstanceOf(RegraDeDominioException.class);
+        assertThatThrownBy(() -> new Proprietarios(null)).isInstanceOf(RegraDeDominioException.class);
     }
 
     @Test
     void recusaListaComItemNulo() {
-        List<Proprietario> comNulo = Arrays.asList(
-                new Proprietario(UUID.randomUUID(), new BigDecimal("100")),
-                null
-        );
+        List<Proprietario> comNulo = Arrays.asList(new Proprietario(UUID.randomUUID(), new BigDecimal("100")), null);
 
-        assertThatThrownBy(() -> new Proprietarios(comNulo))
-                .isInstanceOf(RegraDeDominioException.class);
+        assertThatThrownBy(() -> new Proprietarios(comNulo)).isInstanceOf(RegraDeDominioException.class);
     }
 
     @ParameterizedTest(name = "Percentuais {0} somam 100 e são aceitos")
@@ -59,8 +53,7 @@ class ProprietariosTest {
                 List.of("100"),
                 List.of("50", "50"),
                 List.of("33.33", "33.33", "33.34"),
-                List.of("33.3333", "33.3333", "33.3334")
-        );
+                List.of("33.3333", "33.3333", "33.3334"));
     }
 
     @ParameterizedTest(name = "Percentuais {0} somam {1} e são recusados")
@@ -76,16 +69,13 @@ class ProprietariosTest {
                 arguments(List.of("33.33", "33.33", "33.33"), "99.9900"),
                 arguments(List.of("33.3333", "33.3333", "33.3333"), "99.9999"),
                 arguments(List.of("50.0001", "50"), "100.0001"),
-                arguments(List.of("60", "50"), "110.0000")
-        );
+                arguments(List.of("60", "50"), "110.0000"));
     }
 
     @Test
     void recusaPessoaIdRepetido() {
         List<Proprietario> proprietariosRepetidos = Arrays.asList(
-                new Proprietario(PESSOA_A, new BigDecimal("50")),
-                new Proprietario(PESSOA_A, new BigDecimal("50"))
-        );
+                new Proprietario(PESSOA_A, new BigDecimal("50")), new Proprietario(PESSOA_A, new BigDecimal("50")));
 
         assertThatThrownBy(() -> new Proprietarios(proprietariosRepetidos))
                 .isInstanceOf(RegraDeDominioException.class)
@@ -97,18 +87,15 @@ class ProprietariosTest {
         List<Proprietario> proprietariosRepetidos = Arrays.asList(
                 new Proprietario(PESSOA_A, new BigDecimal("30")),
                 new Proprietario(UUID.randomUUID(), new BigDecimal("40")),
-                new Proprietario(PESSOA_A, new BigDecimal("30"))
-        );
+                new Proprietario(PESSOA_A, new BigDecimal("30")));
 
-        assertThatThrownBy(() -> new Proprietarios(proprietariosRepetidos))
-                .isInstanceOf(RegraDeDominioException.class);
+        assertThatThrownBy(() -> new Proprietarios(proprietariosRepetidos)).isInstanceOf(RegraDeDominioException.class);
     }
 
     @Test
     void alterarAListaOriginalDepoisDaCriacaoNaoAlteraOValueObject() {
-        List<Proprietario> listaProprietarios = new ArrayList<>(List.of(
-                new Proprietario(PESSOA_A, new BigDecimal("100"))
-        ));
+        List<Proprietario> listaProprietarios =
+                new ArrayList<>(List.of(new Proprietario(PESSOA_A, new BigDecimal("100"))));
         Proprietarios proprietarios = new Proprietarios(listaProprietarios);
         listaProprietarios.clear();
 
@@ -117,11 +104,11 @@ class ProprietariosTest {
 
     @Test
     void listaDevolvidaNaoAceitaAlteracao() {
-        List<Proprietario> listaProprietarios = new ArrayList<>(List.of(
-                new Proprietario(PESSOA_A, new BigDecimal("100"))
-        ));
+        List<Proprietario> listaProprietarios =
+                new ArrayList<>(List.of(new Proprietario(PESSOA_A, new BigDecimal("100"))));
         Proprietarios proprietarios = new Proprietarios(listaProprietarios);
-        assertThatThrownBy(() -> proprietarios.proprietarios().add(new Proprietario(UUID.randomUUID(), paraBigDecimal("50"))))
+        assertThatThrownBy(() ->
+                        proprietarios.proprietarios().add(new Proprietario(UUID.randomUUID(), paraBigDecimal("50"))))
                 .isInstanceOf(UnsupportedOperationException.class);
     }
 

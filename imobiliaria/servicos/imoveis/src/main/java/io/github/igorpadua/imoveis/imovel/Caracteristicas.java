@@ -21,8 +21,8 @@ public record Caracteristicas(int quartos, int suites, int banheiros, int vagas,
 
         if (areaUtil != null) {
             if (areaUtil.compareTo(BigDecimal.ZERO) <= 0) {
-                throw new RegraDeDominioException("Área útil deve ser maior que zero (informada: "
-                        + areaUtil.toPlainString() + ").");
+                throw new RegraDeDominioException(
+                        "Área útil deve ser maior que zero (informada: " + areaUtil.toPlainString() + ").");
             }
 
             if (areaUtil.compareTo(AREA_MAXIMA) > 0) {
@@ -31,20 +31,19 @@ public record Caracteristicas(int quartos, int suites, int banheiros, int vagas,
             }
 
             if (areaUtil.stripTrailingZeros().scale() > 2) {
-                throw new RegraDeDominioException("Área útil deve ter no máximo 2 casas decimais significativas (informada: "
-                        + areaUtil.toPlainString() + ").");
+                throw new RegraDeDominioException(
+                        "Área útil deve ter no máximo 2 casas decimais significativas (informada: "
+                                + areaUtil.toPlainString() + ").");
             }
 
             areaUtil = areaUtil.setScale(2, RoundingMode.UNNECESSARY);
         }
-
     }
 
     private static void recusaNegativo(int valor, String campo) {
         if (valor < 0) {
-            throw new RegraDeDominioException("Quantidade de " + campo + " não pode ser negativa (informada: "
-                    + valor + ").");
+            throw new RegraDeDominioException(
+                    "Quantidade de " + campo + " não pode ser negativa (informada: " + valor + ").");
         }
     }
-
 }

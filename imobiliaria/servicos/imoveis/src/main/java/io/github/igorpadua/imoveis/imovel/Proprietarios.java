@@ -25,25 +25,25 @@ public record Proprietarios(List<Proprietario> proprietarios) {
 
         Set<UUID> pessoasRepetidas = proprietarios.stream()
                 .collect(Collectors.groupingBy(Proprietario::pessoaId, LinkedHashMap::new, Collectors.counting()))
-                .entrySet().stream()
+                .entrySet()
+                .stream()
                 .filter(entry -> entry.getValue() > 1)
                 .map(Map.Entry::getKey)
                 .collect(Collectors.toCollection(LinkedHashSet::new));
 
         if (!pessoasRepetidas.isEmpty()) {
-            throw new RegraDeDominioException("Cada pessoa pode aparecer uma única vez na lista de proprietários (pessoaId repetidos: "
-                    + pessoasRepetidas.stream().map(UUID::toString).collect(Collectors.joining(", ")) + ").");
+            throw new RegraDeDominioException(
+                    "Cada pessoa pode aparecer uma única vez na lista de proprietários (pessoaId repetidos: "
+                            + pessoasRepetidas.stream().map(UUID::toString).collect(Collectors.joining(", ")) + ").");
         }
 
-        BigDecimal somaPercentuais = proprietarios.stream()
-                .map(Proprietario::percentual)
-                .reduce(BigDecimal.ZERO, BigDecimal::add);
+        BigDecimal somaPercentuais =
+                proprietarios.stream().map(Proprietario::percentual).reduce(BigDecimal.ZERO, BigDecimal::add);
 
         if (somaPercentuais.compareTo(CEM) != 0) {
-            throw new RegraDeDominioException("A soma dos percentuais dos proprietários deve ser exatamente 100 (informada: "
-                    + somaPercentuais.toPlainString() + ").");
+            throw new RegraDeDominioException(
+                    "A soma dos percentuais dos proprietários deve ser exatamente 100 (informada: "
+                            + somaPercentuais.toPlainString() + ").");
         }
-
     }
-
 }

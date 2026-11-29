@@ -10,7 +10,8 @@ class ImovelBuilder {
     private TipoImovel tipoImovel = TipoImovel.APARTAMENTO;
     private UsoImovel usoImovel = UsoImovel.RESIDENCIAL;
     private Endereco endereco = EnderecoBuilder.umEndereco().build();
-    private Caracteristicas caracteristicas = CaracteristicasBuilder.umaCaracteristica().build();
+    private Caracteristicas caracteristicas =
+            CaracteristicasBuilder.umaCaracteristica().build();
     private String matricula = "QUALQUER";
     private String inscricaoIptu = "QUALQUER";
     private Proprietarios proprietarios = null;
@@ -64,14 +65,8 @@ class ImovelBuilder {
     }
 
     Imovel build() {
-        Imovel imovel = Imovel.cadastrar(
-                codigo,
-                tipoImovel,
-                usoImovel,
-                endereco,
-                caracteristicas,
-                matricula,
-                inscricaoIptu);
+        Imovel imovel =
+                Imovel.cadastrar(codigo, tipoImovel, usoImovel, endereco, caracteristicas, matricula, inscricaoIptu);
 
         if (proprietarios != null) {
             imovel.definirProprietarios(proprietarios);
@@ -79,5 +74,4 @@ class ImovelBuilder {
 
         return imovel;
     }
-
 }
