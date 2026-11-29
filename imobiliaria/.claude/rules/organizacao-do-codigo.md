@@ -49,3 +49,4 @@ servicos/imoveis/
   - consulta de CEP.
 - **Evento de domínio ≠ evento de integração.** O mapeamento para Avro fica na infra.
 - **Formatação:** Spotless com palantir-java-format (4 espaços, 120 colunas, sem configuração própria), e o `spotlessCheck` faz o build falhar. Escolhido por ser o mais próximo do código existente e por deixar lambdas e streams legíveis. O IntelliJ usa o plugin do palantir-java-format para formatar igual. Reformatação em massa vai num commit `style:` próprio, listado no `.git-blame-ignore-revs` (#43).
+- **Build:** configuration cache do Gradle ligado no `gradle.properties` da raiz. Ele reaproveita a fase de configuração entre builds e acusa cedo plugins e scripts incompatíveis. Por isso uma task não acessa o `project` durante a execução, e um problema no relatório do cache é corrigido, não silenciado com `problems=warn` (#47).
