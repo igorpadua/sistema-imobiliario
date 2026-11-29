@@ -92,7 +92,16 @@ Depois do marco: mídia do imóvel, Auditoria, e opcionalmente reescrever um ser
 - **Incremental e "extrair quando repetir":** o código compartilhado nasce no primeiro serviço e é extraído quando o segundo precisar. Tudo em Java até o marco.
 - **TDD, um cenário por vez:** teste vermelho, mínimo para passar, refatorar com tudo verde. Toda validação do domínio nasce de um teste vermelho.
 - **Tarefas no GitHub:** cada etapa é uma issue pai (rótulo `etapa`); tarefas e decisões são sub-issues (`tarefa` ou `decisão` + rótulo do serviço), títulos `E2.T1 ...` e `E2 Decisão: ...`, templates em `.github/ISSUE_TEMPLATE/`. Dependências pela relação "blocked by". Cenários de teste num comentário da issue, em checklist. Board: Project "Sistema imobiliário".
-- **Branch e PR:** branch `<issue>-<slug>` (ex.: `11-agregado-imovel`), criada com `gh issue develop <N> --name <N>-<slug> --checkout`. Um PR por tarefa com `Closes #N`; a CI roda `./gradlew build`.
+- **Branch e PR:** branch `<issue>-<slug>` (ex.: `11-agregado-imovel`), criada com `gh issue develop <N> --name <N>-<slug> --checkout`. Um PR por tarefa, com o título da issue (ex.: `E2.T1 Agregado Imovel (domínio puro)`); o Claude faz o push e cria o PR, e o merge (comum, sem squash) fica comigo. A CI com `./gradlew build` entra na #28.
+- **Corpo do PR,** nesta ordem:
+  - **Resumo:** uma ou duas frases sobre o que a tarefa entrega;
+  - `Closes #N`;
+  - **O que entra:** tópicos por classe ou fatia;
+  - **Decisões registradas:** commits de docs e issues de decisão;
+  - **Fora do escopo e lacunas:** o que ficou para depois e em qual issue;
+  - **Como verificar:** o comando de teste e o resultado esperado.
+
+  Quando a `.github/` estiver na raiz do repositório (#28), esse formato vira `.github/pull_request_template.md`.
 - **Comandos:** `./gradlew build` e `./gradlew test` na raiz; infra com `docker compose` dentro de `infra/`.
 - **Decisões registradas:** toda decisão aceita vai para o arquivo de regras correspondente (abaixo); a issue de decisão guarda a discussão.
 - **Fechamento de etapa:** conferir o implementado contra as decisões, registrar lacunas, revisar as regras de negócio da próxima etapa, atualizar as decisões em aberto e criar as issues dela.
