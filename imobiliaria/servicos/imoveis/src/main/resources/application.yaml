@@ -1,3 +1,11 @@
 spring:
   application:
     name: imoveis
+  datasource:
+    url: jdbc:postgresql://localhost:5432/imoveis
+    username: imoveis_app
+    password: ${DB_PASSWORD_IMOVEIS_APP}
+  flyway:
+    user: imoveis_dono
+    password: ${DB_PASSWORD_IMOVEIS_DONO}
+
