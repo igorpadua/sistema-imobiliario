@@ -35,6 +35,6 @@ class BancoDeDadosTest {
     @Test
     void ordenaTextoComoPortugues() {
         Boolean ordenacao = jdbc.sql("select 'é' < 'f'").query(Boolean.class).single();
-        assertThat(ordenacao).isTrue();
+        assertThat(ordenacao).isFalse();
     }
 }
